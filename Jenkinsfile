@@ -46,7 +46,7 @@ pipeline{
                         // Act accordingly based on the selection
                         if (userInput == 'Yes') {
                             echo 'User selected YES. Deploying now...'
-                            sshCommand remote: remote, script: "./pre-req-install.sh"
+                            sshScript remote: remote, script: "./pre-req-installs.sh"
                         }
 
                         sshCommand remote: remote, command: "ansible-playbook deploy-docker.yaml"
