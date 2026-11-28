@@ -9,7 +9,7 @@ pipeline{
                         sh "scp -o StrictHostKeyChecking=no ansible/* root@68.183.82.126:/root"
 
                         withCredentials([sshUserPrivateKey(credentialsId: 'ec2-server-key', keyFileVariable: 'keyfile', usernameVariable: 'user')]){
-                            sh "scp ${keyfile} root@68.183.82.126:/root/MyKpCLI.pem"
+                            sh 'scp $keyfile root@68.183.82.126:/root/MyKpCLI.pem'
                         }
                     }
                 }
